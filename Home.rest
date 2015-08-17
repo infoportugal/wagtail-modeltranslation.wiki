@@ -1,4 +1,6 @@
-###Wagtail-modeltranslation documentation project!
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Wagtail-modeltranslation documentation project!
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 I think that using Wiki to put together the wagtail-modeltranslation documentation will facilitate collaboration. When the
 content will have been verified, edited, etc. I am planning on having the documentation hosted on ``readthedocs.org``.
