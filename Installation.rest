@@ -80,7 +80,7 @@ To setup the application please follow these steps:
     )
 
 .. warning::
-    Modeltranslation does not enforce the LANGUAGES setting defined in your project. When it isn't   present in ``settings/base.py`` (and neither is ``MODELTRANSLATION_LANGUAGES``), it defaults to Django's  `global LANGUAGES setting <https://github.com/django/django/blob/master/django/conf/global_settings.py>`_ instead, and there are quite a few languages in the default!
+   When the LANGUAGES it isn't   present in ``settings/base.py`` (and neither is`MODELTRANSLATION_LANGUAGES``), it defaults to Django's  `global LANGUAGES setting <https://github.com/django/django/blob/master/django/conf/global_settings.py>`_ instead, and there are quite a few languages in the default!
 
 
 2. Create a ``translation.py`` in your app directory and register ``TranslationOptions`` for every model you want to translate.
