@@ -2,11 +2,11 @@
 Wagtail-modeltranslation documentation project!
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-We am planning on having the documentation hosted on ``readthedocs.org``. This is a preliminary copy of the wagtail-modeltranslation documentation.
+We are planning on having the documentation hosted on ``readthedocs.org``. This is a preliminary copy of the wagtail-modeltranslation documentation.
 
 All contributions made to improve this document are greatly appreciated. You can edit this document; your contributions will be revised.
 
-Formating has been done using ``reStructuredText`` markup and will be revised when transferring to ``readthedocs.org``
+Formatting has been done using ``reStructuredText`` markup and will be revised when transferring to ``readthedocs.org``
 
 Suggestions and comments are also welcomed. 
 
