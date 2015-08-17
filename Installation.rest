@@ -60,7 +60,7 @@ To setup the application please follow these steps:
        )
 
 
-    - Set USE_I18N = True
+    - Set ``USE_I18N = True``
 
 .. _settings-languages
 
