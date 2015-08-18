@@ -5,8 +5,8 @@ Still in early stages of editing ...
 Accessing translated fields
 ===========================
 
-Modeltranslation changes the behaviour of the translated fields. To explain this consider the Foo example from the
-:ref:`registration` chapter again. The original ``Foo`` model:
+Modeltranslation changes the behaviour of the translated fields. To explain this consider the Foo
+example from the :ref:`registration` chapter again. The original ``Foo`` model:
 
 .. code-block:: console
 
@@ -14,8 +14,7 @@ Modeltranslation changes the behaviour of the translated fields. To explain this
         introduction = models.CharField(max_length=255)
         body = RichtextField(blank=True)
 
-Now that it is registered with wagtail-modeltranslation, the model looks like this - note the additional fields automatically
-added by the app:
+Now that it is registered with wagtail-modeltranslation, the model looks like this - note the additional fields automatically added by the app:
 
 .. code-block:: console
 
@@ -29,15 +28,11 @@ added by the app:
       body_es = RichTextField(null=True, blank=True)  # translation field
       body_fr = RichTextField(null=True, blank=True)  # translation field
 
-The example above assumes that the default language is ``pt``, therefore the ``introduction_pt`` and ``body_pt`` fields
-are marked as the *default translation fields*. If the default language were ``fr``, then ``introduction_fr`` and ``body_fr``
-would be the *default translation fields*.
+The example above assumes that the default language is ``pt``, therefore the ``introduction_pt`` and ``body_pt`` fields are marked as the *default translation fields*. If the default language were ``fr``, then ``introduction_fr`` and ``body_fr`` would be the *default translation fields*.
 
 .. warning::
 
-The ``title`` field is inherited from the Page model; if you try to create a field called ``title`` in one of your ``models``
-you will get a warning messaqe. You can include the ``title field`` in ``translation.py`` and in the ``content_panels`` since
-it is inherited.
+The ``title`` field is inherited from the Page model; if you try to create a field called ``title`` in one of your ``models`` you will get a warning messaqe. You can include the ``title field`` in ``translation.py`` and in the ``content_panels`` since it is inherited.
 
 .. code-block:: console
 
@@ -71,8 +66,7 @@ it is inherited.
 Rules for Translated Field Access
 ---------------------------------
 
-So now when it comes to setting and getting the value of the original and the
-translation fields the following rules apply:
+The following rules apply to setting and getting the value of the original and the translation fields:
 
 **Rule 1**
 
@@ -94,16 +88,12 @@ translation fields the following rules apply:
         *changing several fields at the same time*.
 
 
-Examples for translated field access
+Examples of translated field access
 ------------------------------------
 
-Because the whole point of using the wagtail-modeltranslation app is translating dynamic content, the fields marked for
-translation are somehow special when it comes to accessing them. The value returned by a translated field is depending on
-the current language setting. "Language setting" is referring to the Django `set_language`_ view and the corresponding
-``get_lang`` function.
+Because the whole point of using the wagtail-modeltranslation app is translating dynamic content, the fields marked for translation are somehow special when it comes to accessing them. The value returned by a translated field is depending on the current language setting. **Language setting** refers to the Django `set_language`_ view and the corresponding ``get_lang`` function.
 
-Assuming the current language is ``pt`` in the Foo example from above, the translated ``introduction`` field will return
-the value from the ``introduction_pt`` field::
+Assuming the current language is ``pt`` in the Foo example above, the translated ``introduction`` field will return the value from the ``introduction_pt`` field::
 
     # Assuming the current language is "pt"
     n = News.objects.all()[0]
@@ -112,18 +102,15 @@ the value from the ``introduction_pt`` field::
     # Assuming the current language is "pt"
     t = n.introduction  # returns the Portuguese translation
 
-This feature is implemented using Python descriptors making it happen without the need to touch the original model classes
-in any way. The descriptor uses the ``django.utils.i18n.get_language`` function to determine the current language.
+This feature is implemented using Python descriptors making it happen without the need to touch the original model classes in any way. The descriptor uses the ``django.utils.i18n.get_language`` function to determine the current language.
 
 
 Multilingual Manager
 --------------------
 
-Every model registered for translation is patched so that all its managers become subclasses of ``MultilingualManager``
-(of course, if a custom manager is defined on the model, its functions is retained). ``MultilingualManager`` simplifies
-language-aware queries, especially on third-party apps, by rewriting query field names.
+Every model registered for translation is patched so that all its managers become subclasses of ``MultilingualManager`` (of course, if a custom manager is defined on the model, its functions is retained). ``MultilingualManager`` simplifies language-aware queries, especially on third-party apps, by rewriting query field names.
 
-Every model's manager is patched, not only ``objects`` (even managers inherited from abstract base classes).
+Every model manager is patched, not only ``objects`` but also managers inherited from abstract base classes.
 
 For example::
 
@@ -135,12 +122,7 @@ For example::
     assert Foo1 == Foo2
 
 
-
-It works as follow: if the translation field name is used (``introduction``), it is changed into the
-current language field name (``introduction_pt``, ``introduction_es``, or ``introduction_fr``, depending on the current active
-language).
-
-Any (language-suffixed names are left untouched (so ``title_en`` wouldn't change, no matter what the current language is).
+It works this way: the translation field name is used, it is changed into the current language field name, based on the current language. Any language-suffixed fields are left untouched, so ``title_es`` wouldn't change, no matter what the current language is.
 
 Rewriting of field names works with operators (like ``__in``, ``__ge``) as well as with
 relationship spanning. Moreover, it is also handled on ``Q`` and ``F`` expressions.
@@ -169,22 +151,21 @@ the database, without field names rewriting. Useful for checking translated fiel
 Auto-population
 ***************
 
-There is special manager method ``populate(mode)`` which can trigger ``create()`` or
-``get_or_create()`` to populate all translation (language) fields with values from translated
-(original) ones. It can be very convenient when working with many languages. So::
+There is special manager method ``populate mode `` which can trigger ``create()`` or
+``get_or_create()`` to populate all translation language fields with values from translated original ones. It can be very convenient when working with many languages. So::
 
     x = Foo.objects.populate(True).create(title='bar')
 
 is equivalent of::
 
-    x = Foo.objects.create(title_en='bar', title_de='bar') ## title_?? for every language
+    x = Foo.objects.create(title_pt='bar', title_es='bar', title_fr='bar') ## title_?? for every language
 
 
 Moreover, some fields can be explicitly assigned different values::
 
-    x = Foo.objects.populate(True).create(title='-- no translation yet --', title_de='enigma')
+    x = Foo.objects.populate(True).create(title='-- no translation yet --', title_es='hay traducción todavía')
 
-It will result in ``title_de == 'enigma'`` and other ``title_?? == '-- no translation yet --'``.
+It will result in ``title_es == 'hay traducción todavía'`` and other ``title_?? == '-- no translation yet --'``.
 
 There is another way of altering the current population status, an ``auto_populate`` context
 manager::
@@ -192,7 +173,7 @@ manager::
     from modeltranslation.utils import auto_populate
 
     with auto_populate(True):
-        x = News.objects.create(title='bar')
+        x = Foo.objects.create(title='bar')
 
 Auto-population takes place also in model constructor, what is extremely useful when loading
 non-translated fixtures. Just remember to use the context manager::
@@ -200,13 +181,12 @@ non-translated fixtures. Just remember to use the context manager::
      with auto_populate():  # True can be ommited
         call_command('loaddata', 'fixture.json')  # Some fixture loading
 
-        z = News(title='bar')
-        print z.title_en, z.title_de  # prints 'bar bar'
+        z = Foo(title='bar')
+        print z.title_pt, z.title_es, z.title_fr  # prints 'bar bar bar'
 
 There is a more convenient way than calling ``populate`` manager method or entering
-``auto_populate`` manager context all the time:
-:ref:`settings-modeltranslation_auto_populate` setting.
-It controls the default population behaviour.
+``auto_populate`` manager context all the time: :ref:`settings-modeltranslation_auto_populate` 
+setting. It controls the default population behaviour.
 
 
 Auto-population modes
@@ -239,23 +219,21 @@ Falling back
 ------------
 
 Modeltranslation provides a mechanism to control behaviour of data access in case of empty
-translation values. This mechanism affects field access, as well as ``values()``
-and ``values_list()`` manager methods.
+translation values. This mechanism affects field access, as well as ``values()`` and ``values_list()`` manager methods.
 
-Consider the ``News`` example: a creator of some news hasn't specified its German title and
-content, but only English ones. Then if a German visitor is viewing the site, we would rather show
-him English title/content of the news than display empty strings. This is called *fallback*. ::
+Here is an example: a writer of some news hasn't specified a French title and content, but only the Spanish and Portuguese ones. Then if a French visitor is viewing the site, we would rather show
+him English title/content of the news than having empty strings displayed. This is called *fallback*. ::
 
     news.title_en = 'English title'
-    news.title_de = ''
+    news.title_fr = ''
     print news.title
-    # If current active language is German, it should display the title_de field value ('').
+    # If current active language is French, it should display the title_de field value ('').
     # But if fallback is enabled, it would display 'English title' instead.
 
     # Similarly for manager
     news.save()
     print News.objects.filter(pk=news.pk).values_list('title', flat=True)[0]
-    # As above: if current active language is German and fallback to English is enabled,
+    # As above: if current active language is French and fallback to English is enabled,
     # it would display 'English title'.
 
 There are several ways of controlling fallback, described below.
@@ -270,7 +248,7 @@ languages*. By default that's the ``DEFAULT_LANGUAGE``.
 
 For example, setting ::
 
-    MODELTRANSLATION_FALLBACK_LANGUAGES = ('pt', 'es', 'fr')
+    MODELTRANSLATION_FALLBACK_LANGUAGES = ('en', 'es')
 
 means: if current active language field value is unset, try English value. If it is also unset,
 try Portuguese, and so on - until some language yields a non-empty value of the field.
@@ -278,7 +256,7 @@ try Portuguese, and so on - until some language yields a non-empty value of the 
 There is also an option to define a fallback by language, using dict syntax::
 
     MODELTRANSLATION_FALLBACK_LANGUAGES = {
-        'default': ('pt', 'es', 'fr'),
+        'default': ('pt', 'es', 'en'),
         'fr': ('es',),
         'uk': ('fr',)
     }
