@@ -2,7 +2,7 @@
 Wagtail-modeltranslation documentation project!
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-We are now setting up the documentation on ``readthedocs.org``.
+We are now in the process of setting up the documentation on ``readthedocs.org``.
 
 Alain Gélinas
 admin@alain-gelinas.net
